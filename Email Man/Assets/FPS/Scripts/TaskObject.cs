@@ -23,6 +23,11 @@ public class TaskObject : MonoBehaviour
             TaskBubble.SetActive(true);
             DirectionArrow.SetActive(true);
         }
+        else
+        {
+            TaskBubble.SetActive(false);
+            DirectionArrow.SetActive(false);
+        }
     }
     public void CheckForNumber()
     {
