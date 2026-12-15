@@ -47,6 +47,9 @@ TagManager:
   - name: Foreground
     uniqueID: 3922283465
     locked: 0
+  - name: PointerWorldUI
+    uniqueID: 4134395485
+    locked: 0
   m_RenderingLayers:
   - Default
   - Light Layer 1
