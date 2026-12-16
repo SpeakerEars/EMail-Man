@@ -9,22 +9,45 @@ public class TaskPerformance : MonoBehaviour
     public HUDCode hudCode;
     public TaskObject taskObject;
     public Image progressBar;
-    public bool IsDoingTask;
+    public bool TaskCompleted;
     public HomeConsole homeConsole;
+    public AudioSource ReceiverAudio;
+    public AudioClip ReceiveSFX;
+    public float Timer2;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        IsDoingTask = false;
+        TaskCompleted = false;
     }
 
     // Update is called once per frame
     void Update()
     {
         progressBar.fillAmount = TaskTime / MaxTaskTime;
+        if (TaskTime >= MaxTaskTime)
         {
+            //task complete
+            hudCode.MailDelivered++;
+            taskObject.TaskUI.SetActive(false);
+            homeConsole.RandomNumber = -1;
+            homeConsole.letter.SetActive(true);
+            homeConsole.ProximityBubble.enabled = true;
+            ReceiverAudio.PlayOneShot(ReceiveSFX);
+            TaskCompleted = true;
+            TaskTime = 0;
 
-        } 
-
+            Timer2 += Time.deltaTime;
+        }
+        if(Timer2 >= 0.1f)
+        {
+            taskObject.TaskBubble.SetActive(false);
+        }
+        if(TaskCompleted)
+        {
+            ReceiverAudio.PlayOneShot(ReceiveSFX);
+            Debug.Log("yes, it actually works, this shit is just stupid");
+            TaskCompleted = false;
+        }
     }
     public void OnTriggerStay(Collider collision)
     {
@@ -34,15 +57,7 @@ public class TaskPerformance : MonoBehaviour
             if(Keyboard.current != null && Keyboard.current.eKey.isPressed)
             {
                 TaskTime += Time.deltaTime;
-                if (TaskTime >= MaxTaskTime)
-                {
-                    //task complete
-                    hudCode.MailDelivered++;
-                    taskObject.TaskUI.SetActive(false);
-                    TaskTime = 0;
-                    homeConsole.RandomNumber = -1;
-                    taskObject.TaskBubble.SetActive(false);
-                }
+
             }
         }
         else

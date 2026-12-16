@@ -18,12 +18,7 @@ public class TaskObject : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (homeConsole.RandomNumber == TaskNumber)
-        {
-            TaskBubble.SetActive(true);
-            DirectionArrow.SetActive(true);
-        }
-        else
+        if(homeConsole.RandomNumber != TaskNumber)
         {
             TaskBubble.SetActive(false);
             DirectionArrow.SetActive(false);
@@ -31,6 +26,11 @@ public class TaskObject : MonoBehaviour
     }
     public void CheckForNumber()
     {
+        if (homeConsole.RandomNumber == TaskNumber)
+        {
+            TaskBubble.SetActive(true);
+            DirectionArrow.SetActive(true);
+        }
 
     }
 }
