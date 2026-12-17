@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using System;
+using Unity.FPS.Gameplay;
 
 public class HomeConsole : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class HomeConsole : MonoBehaviour
     public AudioClip ComputerChime;
     public GameObject letter;
     public TaskObject[] taskObject;
+    public GameObject PlayerHand;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -38,7 +40,8 @@ public class HomeConsole : MonoBehaviour
                 PlayerAudio.PlayOneShot(ComputerChime);
                 ProximityBubble.enabled = false;
                 MailAssignment.enabled = false;
-                RandomNumber = UnityEngine.Random.Range(1, 5);
+                RandomNumber = UnityEngine.Random.Range(1, 26);
+                PlayerHand.SetActive(true);
                 for (int i = 0; i < taskObject.Length; i++)
                 {
                     taskObject[i].CheckForNumber();

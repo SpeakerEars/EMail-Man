@@ -35,7 +35,7 @@ public class TaskPerformance : MonoBehaviour
             ReceiverAudio.PlayOneShot(ReceiveSFX);
             TaskCompleted = true;
             TaskTime = 0;
-
+            homeConsole.PlayerHand.SetActive(false);
             Timer2 += Time.deltaTime;
         }
         if(Timer2 >= 0.1f)
